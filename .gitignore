@@ -1,0 +1,62 @@
+### Python ###
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.local
+.venv/
+venv/
+venv*/
+ENV/
+env/
+
+/docs/prompt_history/
+/backend/storage/
+/storage/
+
+# Playwright user data (sensitive + large)
+/storage/playwright_user_data_dy/
+/storage/playwright_user_data/
+
+# Milvus Lite DB (auto-generated, can be rebuilt)
+/storage/milvus/milvus.db
+/storage/milvus/milvus.db-wal
+
+
+# Logs & runtime
+/logs/
+/run/
+*.log
+
+### Node.js ###
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Frontend build outputs (keep source, exclude dist)
+/frontend/dist/
+/frontend/.vite/
+/frontend/.env.local
+/frontend/.env.development.local
+/frontend/.npm-cache/
+
+### IDEs ###
+.vscode/
+.idea/
+*.swp
+*.swo
+
+### OS Generated ###
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+### Docker (optional: keep compose, ignore build cache)
+deployment/docker-compose.override.yml
+deployment/.env

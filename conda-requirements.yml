@@ -1,0 +1,103 @@
+# Windows Conda Environment Requirements for WebAgent
+# Based on webany conda environment
+# Create with: conda create -n webany python=3.11 -y
+# Install with: conda install -n webany --file conda-requirements.txt
+
+# Python Version (explicitly specified during env creation)
+# python=3.11
+
+# Core Dependencies (install via conda where possible)
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Python base packages (conda)
+  - python=3.11
+  - pip
+  
+  # System & Build Tools (Windows specific)
+  - vs2019_win-64  # Visual Studio Build Tools
+  - cmake
+  - git
+  
+  # Core Runtime (conda preferred)
+  - python-dotenv
+  - pydantic
+  - pydantic-settings
+  
+  # Data Processing (conda preferred)
+  - numpy=1.26.4
+  - scikit-learn
+  - beautifulsoup4
+  - lxml
+  
+  # ML & AI (conda preferred where available)
+  - sentence-transformers=2.6.0
+  - rapidfuzz
+  
+  # Network & HTTP (conda preferred)
+  - httpx
+  
+  # Utilities (conda preferred)
+  - loguru
+  - tenacity
+  - typing_extensions
+
+# Pip-only packages (not available via conda or conda versions outdated)
+pip:
+  # FastAPI & Web Server
+  - fastapi==0.110.0
+  - uvicorn[standard]==0.27.1
+  - python-multipart==0.0.9
+  
+  # Database & ORM
+  - SQLAlchemy==2.0.29
+  - alembic==1.13.1
+  - asyncmy==0.2.8
+  - PyMySQL==1.1.0
+  
+  # Caching & Task Queue
+  - redis==5.0.1
+  - celery==5.3.6
+  - flower==2.0.1
+  
+  # Web Automation
+  - playwright==1.45.0
+  
+  # Vector Database
+  - pymilvus==2.4.5
+  - chromadb==0.4.15
+  
+  # Config & Dependencies
+  - marshmallow>=3.20.0,<4.0.0
+  - environs>=9.2.0,<10.0.0
+  
+  # Development Tools (if needed)
+  - black
+  - isort
+  - flake8
+  - pytest
+  - pytest-asyncio
+
+# Installation Instructions:
+# 1. Create conda environment:
+#    conda create -n webany python=3.11 -y
+#    conda activate webany
+#
+# 2. Install from this file:
+#    conda install -n webany --file conda-requirements.txt
+#
+# 3. Alternatively, create environment directly with:
+#    conda env create -f conda-requirements.yml
+#
+# 4. Install Playwright browsers:
+#    playwright install
+#
+# 5. For Windows specific dependencies, also run:
+#    pip install windows-curses  # if needed for some packages
+
+# Notes:
+# - This file assumes Windows 10/11 with conda/miniconda installed
+# - Some packages may require Visual Studio Build Tools
+# - For optimal performance, consider using WSL2 on Windows
